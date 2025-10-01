@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Winter Arc - Suivi des Habitudes</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <div class="header-top">
+                    <h1 data-translate="title">❄️ Winter Arc</h1>
+                    <button class="language-toggle" id="languageToggle" title="Switch to English">
+                        🇬🇧
+                    </button>
+                </div>
+                <p class="subtitle" data-translate="subtitle">1er octobre → 1er janvier</p>
+                 <div class="motivation-content">
+                     <div class="motivation-text">
+                         <p data-translate="motivation">Construisez votre discipline jour après jour !</p>
+                     </div>
+                 </div>
+            </div>
+        </header>
+
+        <!-- Calendar Section -->
+        <div class="calendar-container">
+            <div class="calendar-navigation">
+                <button class="nav-arrow" id="prevMonth">‹</button>
+                <span class="current-month" id="currentMonth">Octobre 2024</span>
+                <button class="nav-arrow" id="nextMonth">›</button>
+            </div>
+            
+            <div class="calendar-months" id="calendarMonths">
+                <!-- Le mois actuel sera généré dynamiquement -->
+            </div>
+        </div>
+
+        <!-- Stats Section -->
+        <div class="stats-container">
+            <div class="streak-section">
+                <div class="streak-left">
+                    <span class="streak-emoji">⚡</span>
+                    <span class="streak-title" data-translate="currentStreak">Série actuelle</span>
+                </div>
+                <div class="streak-right">
+                    <div class="streak-number" id="currentStreak">0</div>
+                    <div class="streak-description">
+                        <span id="streakDescription" data-translate="days">jours</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="progress-section">
+                <div class="progress-info">
+                    <span class="progress-label" data-translate="progressLabel">Progression Winter Arc</span>
+                    <span class="progress-percentage" id="calendarProgress">0%</span>
+                </div>
+                <div class="progress-bar-container">
+                    <div class="progress-bar-fill" id="progressBarFill"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Daily Validation Button -->
+        <div class="daily-validation">
+            <div class="validation-card">
+                <div class="validation-header">
+                    <span class="validation-emoji">❄️</span>
+                    <span class="validation-title" data-translate="validationTitle">Winter Arc - Aujourd'hui</span>
+                </div>
+                <button class="validate-btn" id="validateToday">
+                    <span class="btn-text" data-translate="validateDay">Valider le jour</span>
+                    <span class="btn-emoji">✓</span>
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Modal de validation -->
+    <div class="modal-overlay" id="validationModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 data-translate="modalTitle">Objectifs du jour</h3>
+                <button class="modal-close" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="objectives-list">
+                    <div class="objective-item">
+                        <input type="checkbox" id="objective1" class="objective-checkbox">
+                        <label for="objective1" class="objective-label">
+                            <span class="objective-emoji">🚶‍♀️</span>
+                            <span class="objective-text">10K pas par jour</span>
+                        </label>
+                    </div>
+                    <div class="objective-item">
+                        <input type="checkbox" id="objective2" class="objective-checkbox">
+                        <label for="objective2" class="objective-label">
+                            <span class="objective-emoji">💧</span>
+                            <span class="objective-text">2L d'eau par jour</span>
+                        </label>
+                    </div>
+                    <div class="objective-item">
+                        <input type="checkbox" id="objective3" class="objective-checkbox">
+                        <label for="objective3" class="objective-label">
+                            <span class="objective-emoji">🛏️</span>
+                            <span class="objective-text">8h de sommeil minimum</span>
+                        </label>
+                    </div>
+                    <div class="objective-item">
+                        <input type="checkbox" id="objective4" class="objective-checkbox">
+                        <label for="objective4" class="objective-label">
+                            <span class="objective-emoji">☀️</span>
+                            <span class="objective-text">Réveil entre 7h-8h</span>
+                        </label>
+                    </div>
+                    <div class="objective-item">
+                        <input type="checkbox" id="objective5" class="objective-checkbox">
+                        <label for="objective5" class="objective-label">
+                            <span class="objective-emoji">📵</span>
+                            <span class="objective-text">Pas d'écran 1h avant le coucher</span>
+                        </label>
+                    </div>
+                    <div class="objective-item">
+                        <input type="checkbox" id="objective6" class="objective-checkbox">
+                        <label for="objective6" class="objective-label">
+                            <span class="objective-emoji">❌</span>
+                            <span class="objective-text">0 cheat meal/alcool</span>
+                        </label>
+                    </div>
+                    <div class="objective-item">
+                        <input type="checkbox" id="objective7" class="objective-checkbox">
+                        <label for="objective7" class="objective-label">
+                            <span class="objective-emoji">🧹</span>
+                            <span class="objective-text">Environnement rangé</span>
+                        </label>
+                    </div>
+                    <div class="objective-item optional">
+                        <input type="checkbox" id="objective8" class="objective-checkbox">
+                        <label for="objective8" class="objective-label">
+                            <span class="objective-emoji">🏋️‍♀️</span>
+                            <span class="objective-text">Sport (optionnel - max 5x/semaine)</span>
+                        </label>
+                    </div>
+                    <div class="objective-item">
+                        <input type="checkbox" id="objective9" class="objective-checkbox">
+                        <label for="objective9" class="objective-label">
+                            <span class="objective-emoji">🧑‍💻</span>
+                            <span class="objective-text">Focus professionnel</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="modal-btn cancel-btn" id="cancelValidation" data-translate="cancel">Annuler</button>
+                <button class="modal-btn confirm-btn" id="confirmValidation" disabled data-translate="validateDay">Valider le jour</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
