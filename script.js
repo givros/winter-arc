@@ -130,21 +130,7 @@ class WinterArcApp {
         document.querySelectorAll('[data-translate]').forEach(element => {
             const key = element.getAttribute('data-translate');
             const translation = this.translate(key);
-            
-            if (element.tagName === 'INPUT' && element.type === 'checkbox') {
-                // Pour les checkboxes, mettre à jour le label associé
-                const label = document.querySelector(`label[for="${element.id}"] .objective-text`);
-                if (label) {
-                    const objectiveKey = element.id.replace('objective', '');
-                    const objectiveIndex = parseInt(objectiveKey) - 1;
-                    const objectiveKeys = ['steps', 'water', 'sleep', 'wakeup', 'no_screen', 'no_cheat', 'clean', 'sport', 'work_focus'];
-                    if (objectiveKeys[objectiveIndex]) {
-                        label.textContent = this.translate(`objectives.${objectiveKeys[objectiveIndex]}`);
-                    }
-                }
-            } else {
-                element.textContent = translation;
-            }
+            element.textContent = translation;
         });
         
         // Mettre à jour le bouton de langue
